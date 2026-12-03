@@ -1,0 +1,8 @@
+.next
+node_modules
+.cache
+pnpm-lock.yaml
+supabase/.temp
+playwright-report
+test-results
+circles.html
