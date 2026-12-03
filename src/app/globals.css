@@ -52,6 +52,10 @@
     --sky: #2f4468;
     --lilac: #3b3668;
     --shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+    --mesh:
+      radial-gradient(60% 50% at 15% 10%, #3b3668 0, transparent 70%),
+      radial-gradient(50% 50% at 90% 20%, #2f4468 0, transparent 70%),
+      radial-gradient(60% 50% at 60% 95%, #5a3347 0, transparent 70%);
     color-scheme: dark;
   }
 }
@@ -74,6 +78,10 @@
   --sky: #2f4468;
   --lilac: #3b3668;
   --shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  --mesh:
+    radial-gradient(60% 50% at 15% 10%, #3b3668 0, transparent 70%),
+    radial-gradient(50% 50% at 90% 20%, #2f4468 0, transparent 70%),
+    radial-gradient(60% 50% at 60% 95%, #5a3347 0, transparent 70%);
   color-scheme: dark;
 }
 
@@ -141,6 +149,12 @@
 @utility bg-mesh {
   background-color: var(--bg);
   background-image: var(--mesh);
+}
+
+/* Hero area: mesh at the top, fading to flat --bg so body text never sits on a gradient. */
+@utility bg-hero {
+  background-color: var(--bg);
+  background-image: linear-gradient(to bottom, transparent 45%, var(--bg) 100%), var(--mesh);
 }
 
 html {

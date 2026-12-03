@@ -15,6 +15,8 @@ export type AvatarProps = {
   /** Shows a small dot, e.g. checked in / present. Pass the label for screen readers. */
   statusLabel?: string;
   highlight?: boolean;
+  /** Surface-coloured border so avatars stand out when clustered or on a gradient. */
+  bordered?: boolean;
   /** Hide from screen readers when a parent already names the person. */
   decorative?: boolean;
   className?: string;
@@ -30,8 +32,8 @@ const pastelClass: Record<Pastel, string> = {
 const textSize: Record<AvatarSize, string> = {
   24: 'text-[10px]',
   32: 'text-xs',
-  48: 'text-base',
-  72: 'text-2xl',
+  48: 'text-lead',
+  72: 'text-title',
 };
 
 export function Avatar({
@@ -41,6 +43,7 @@ export function Avatar({
   photo,
   statusLabel,
   highlight = false,
+  bordered = false,
   decorative = false,
   className,
 }: AvatarProps) {
@@ -56,10 +59,12 @@ export function Avatar({
     >
       <span
         className={cn(
-          'flex size-full items-center justify-center overflow-hidden rounded-pill font-semibold text-ink select-none',
+          'flex size-full items-center justify-center overflow-hidden rounded-pill font-bold text-ink select-none',
           pastelClass[pastelFor(id)],
           textSize[size],
-          highlight && 'ring-2 ring-coral ring-offset-2 ring-offset-bg',
+          bordered && 'ring-[3px] ring-surface',
+          highlight &&
+            (bordered ? 'ring-[3px] ring-coral' : 'ring-2 ring-coral ring-offset-2 ring-offset-bg'),
         )}
       >
         {photo?.consented ? (

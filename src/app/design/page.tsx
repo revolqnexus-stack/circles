@@ -8,6 +8,7 @@ import { CircleMark, CircleRing } from '@/components/circles/circle-ring';
 import { EventCard, formatEventDate } from '@/components/circles/event-card';
 import { demoMembers } from './demo-data';
 import { RingReplay, StepFlowDemo } from './demos';
+import { Screens } from './screens';
 
 export const metadata: Metadata = { title: 'Design system', robots: { index: false } };
 
@@ -45,7 +46,7 @@ async function Gallery({ theme }: { theme: 'light' | 'dark' }) {
   const six = demoMembers.slice(0, 6);
 
   return (
-    <div data-theme={theme} className="rounded-lg bg-bg p-5 text-ink sm:p-8">
+    <div data-theme={theme} className="min-w-0 rounded-lg bg-bg p-5 text-ink sm:p-8">
       <p className="mb-6 inline-flex min-h-8 items-center rounded-pill border border-line bg-surface px-3 text-caption font-semibold">
         {theme === 'light' ? t('light') : t('dark')}
       </p>
@@ -180,11 +181,17 @@ async function Gallery({ theme }: { theme: 'light' | 'dark' }) {
 export default async function DesignPage() {
   const t = await getTranslations('design');
   return (
-    <main className="mx-auto max-w-[1120px] space-y-6 px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1180px] space-y-8 px-4 py-10 sm:px-6">
       <header className="space-y-2">
-        <h1 className="text-title font-bold">{t('title')}</h1>
+        <span className="inline-flex items-center gap-2">
+          <CircleMark size={32} />
+          <span className="font-serif text-title italic">Circles</span>
+        </span>
+        <h1 className="text-display font-bold">{t('title')}</h1>
         <p className="text-body text-ink-muted">{t('intro')}</p>
       </header>
+      <Screens />
+      <h2 className="pt-6 text-title font-bold">{t('components')}</h2>
       <div className="grid gap-6 lg:grid-cols-2">
         <Gallery theme="light" />
         <Gallery theme="dark" />

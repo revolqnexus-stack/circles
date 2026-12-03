@@ -45,6 +45,7 @@
   "design": {
     "title": "Design system",
     "intro": "Tokens and components from DESIGN.md, shown in light and dark. Fake people only.",
+    "components": "Components",
     "light": "Light",
     "dark": "Dark",
     "colours": "Colours",
@@ -101,6 +102,31 @@
       "en": "English",
       "ml": "Malayalam",
       "either": "Either is fine"
+    },
+    "screens": {
+      "title": "Screens",
+      "intro": "How the parts come together on a phone. Sample copy, fake people.",
+      "welcomeRingLabel": "Six people sitting in a circle",
+      "welcomeRingCenter": "Same six, every week",
+      "welcomeTitle": "Make friends",
+      "welcomeAccent": "where you live",
+      "welcomeLead": "Join a small circle of six. Same people, every week, for six weeks, with a host to get things going.",
+      "welcomeCta": "Find my circle",
+      "welcomeNote": "Takes about two minutes. 18+ only.",
+      "eventCountdown": "In 3 days",
+      "eventMeta": "Tables of six · ₹99 ticket",
+      "eventPoint1": "Come alone or with a friend. We seat you with new people.",
+      "eventPoint2": "Play two short rounds of question cards at your table.",
+      "eventPoint3": "Like your table? Keep meeting as a circle for six weeks.",
+      "confirmKicker": "You're in",
+      "confirmTitle": "You're at table 4",
+      "confirmRingLabel": "Your table: you, Basil, Devika, Irfan, Lakshmi and Rahul",
+      "table": "Table",
+      "you": "You",
+      "confirmPlace": "College auditorium, Thrissur",
+      "confirmOthers": "Basil, Devika and 3 others are at your table",
+      "addToCalendar": "Add to calendar",
+      "confirmSecondary": "Get directions"
     }
   }
 }

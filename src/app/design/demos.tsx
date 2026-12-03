@@ -21,6 +21,7 @@ export function RingReplay() {
         members={six}
         animate
         highlightId="demo-1"
+        highlightTag={t('screens.you')}
         label={t('ringLabel', { names: six.map((m) => m.name).join(', ') })}
         center={
           <span className="flex flex-col">
