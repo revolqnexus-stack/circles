@@ -1,0 +1,39 @@
+{
+  "app": {
+    "name": "Circles",
+    "tagline": "Small weekly circles of six. Same people every week, until you are friends.",
+    "skipToContent": "Skip to content"
+  },
+  "home": {
+    "title": "New in town? Join a circle.",
+    "lead": "Six people, the same six every week, with a trained host, for six to eight weeks.",
+    "point1": "Start at a Circles Night event.",
+    "point2": "Get matched into a circle that fits your evenings and languages.",
+    "point3": "Keep meeting after the season, without us."
+  },
+  "login": {
+    "title": "Staff login",
+    "intro": "Admins and hosts sign in with a link sent to their email.",
+    "emailLabel": "Email",
+    "submit": "Email me a login link",
+    "sending": "Sending…",
+    "sent": "If this email belongs to a staff account, a login link is on its way. It expires in 15 minutes.",
+    "errors": {
+      "invalidEmail": "Enter a valid email address, like name@example.com.",
+      "rateLimited": "Too many attempts. Wait a minute, then try again.",
+      "unavailable": "We could not send the link right now. Try again in a minute.",
+      "badLink": "That login link is invalid or has expired. Ask for a new one below, and open it in this browser."
+    }
+  },
+  "admin": {
+    "title": "Circles admin",
+    "signOut": "Sign out",
+    "dashboardTitle": "Dashboard",
+    "dashboardEmpty": "You are signed in as an admin. Events, matching and circles arrive in the next milestones."
+  },
+  "noAccess": {
+    "title": "No access",
+    "body": "Your account is signed in but does not have admin access. Ask the founder to add you.",
+    "signOut": "Sign out"
+  }
+}

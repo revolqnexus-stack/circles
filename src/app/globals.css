@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Malayalam', sans-serif;
+  --color-brand: #0f5132;
+  --color-brand-foreground: #ffffff;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-neutral-900;
+}
