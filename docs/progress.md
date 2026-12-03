@@ -25,3 +25,18 @@ Not yet verified:
 - Build with the real `next-intl` package and Turbopack (the default `next build`).
 
 Done when: an admin can log in, a non-admin is blocked from `/admin`, CI is green.
+
+## Design system (in review)
+
+Built:
+
+- `DESIGN.md` saved at the repo root.
+- Tokens in `src/app/globals.css` (light default, dark via `prefers-color-scheme`, `data-theme` override), mapped to Tailwind utilities.
+- Fonts: Plus Jakarta Sans (400–700) and Instrument Serif italic via `next/font/google`, latin subset, with system fallbacks.
+- Components in `src/components/circles/`: `CircleRing` (+ `CircleMark` logo), `Avatar`, `Chip`/`ChipGroup`, `StepFlow`, `EventCard`; `Button` restyled in `src/components/ui/button.tsx`.
+- `/design` page: every component in light and dark side by side.
+- Existing pages (home, login, admin, no-access) switched to the tokens.
+- Tests: contrast for every text/background pair the UI uses in both themes; avatar colour, initials and ring geometry.
+
+Verified in sandbox: lint, typecheck, 6 test files pass, `next build --webpack` with mocked font downloads; compiled CSS contains the token utilities.
+Not verified: how it looks. Nothing has been rendered in a browser yet.

@@ -5,7 +5,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        'flex h-11 w-full rounded-md border border-neutral-400 bg-white px-3 text-base placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:opacity-60 aria-invalid:border-red-700',
+        'flex min-h-12 w-full rounded-[16px] border border-ink-muted bg-surface px-4 text-body text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-60 aria-invalid:border-bad',
         className,
       )}
       {...props}

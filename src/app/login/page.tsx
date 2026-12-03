@@ -16,9 +16,12 @@ export default async function LoginPage({
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4 py-10">
       <h1 className="text-2xl font-semibold">{t('title')}</h1>
-      <p className="mt-2 mb-6 text-sm text-neutral-600">{t('intro')}</p>
+      <p className="mt-2 mb-6 text-caption text-ink-muted">{t('intro')}</p>
       {error === 'link' ? (
-        <p role="alert" className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="mb-4 rounded-sm border border-bad bg-surface p-3 text-caption text-ink"
+        >
           {t('errors.badLink')}
         </p>
       ) : null}

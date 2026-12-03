@@ -12,19 +12,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-neutral-200">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex max-w-[1120px] items-center justify-between px-4 py-3">
           <Link href="/admin" className="font-semibold">
             {t('title')}
           </Link>
           <form action="/auth/signout" method="post">
-            <Button type="submit" variant="outline" size="sm">
+            <Button type="submit" variant="secondary" size="sm" fullWidth={false}>
               {t('signOut')}
             </Button>
           </form>
         </div>
       </header>
-      <div className="mx-auto max-w-5xl px-4 py-6">{children}</div>
+      <div className="mx-auto max-w-[1120px] px-4 py-6">{children}</div>
     </div>
   );
 }

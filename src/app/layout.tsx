@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { instrumentSerif, jakarta } from './fonts';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,7 +15,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0f5132',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fff6f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#12101c' },
+  ],
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -22,11 +26,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const t = await getTranslations('app');
 
   return (
-    <html lang={locale}>
-      <body className="min-h-dvh font-sans">
+    <html lang={locale} className={`${jakarta.variable} ${instrumentSerif.variable}`}>
+      <body className="min-h-dvh font-sans text-body">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded focus:bg-white focus:px-3 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2"
         >
           {t('skipToContent')}
         </a>

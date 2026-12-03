@@ -1,10 +1,146 @@
 @import 'tailwindcss';
 
-@theme {
+/*
+ * Circles design tokens (DESIGN.md §4). Light is the default; dark follows the OS.
+ * data-theme="light" | "dark" forces a theme on a subtree (used by /design).
+ */
+:root,
+[data-theme='light'] {
+  --bg: #fff6f1;
+  --surface: #ffffff;
+  --surface-2: #fff0e8;
+  --ink: #1e1b2e;
+  --ink-muted: #6f6a7d;
+  --line: #f0e4dc;
+  --coral: #ff5a3c; /* accents and key moments; not a text background */
+  --coral-ink: #ffffff;
+  --cta: #d63a1e; /* button fill: white text passes AA (see DESIGN.md notes) */
+  --cta-ink: #ffffff;
+  --focus: #d63a1e;
+  --peach: #ffd9c7;
+  --blush: #ffc9d6;
+  --sky: #bfd8ff;
+  --lilac: #d9d2ff;
+  --ok: #1f9d6b;
+  --warn: #c27a12;
+  --bad: #d14343;
+  --bad-text: #c03636; /* error text: AA on bg and surface */
+  --shadow: 0 14px 40px rgba(30, 27, 46, 0.08);
+  --mesh:
+    radial-gradient(60% 50% at 15% 10%, var(--peach) 0, transparent 70%),
+    radial-gradient(50% 50% at 90% 20%, var(--sky) 0, transparent 70%),
+    radial-gradient(60% 50% at 60% 95%, var(--blush) 0, transparent 70%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #12101c;
+    --surface: #1c1a2b;
+    --surface-2: #232139;
+    --ink: #f4f1fa;
+    --ink-muted: #a7a2b8;
+    --line: rgba(255, 255, 255, 0.1);
+    --coral: #ff7a5c;
+    --coral-ink: #12101c;
+    --cta: #ff7a5c;
+    --cta-ink: #12101c;
+    --focus: #ff7a5c;
+    --bad-text: #ff8a8a;
+    --peach: #5a3a33;
+    --blush: #5a3347;
+    --sky: #2f4468;
+    --lilac: #3b3668;
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+[data-theme='dark'] {
+  --bg: #12101c;
+  --surface: #1c1a2b;
+  --surface-2: #232139;
+  --ink: #f4f1fa;
+  --ink-muted: #a7a2b8;
+  --line: rgba(255, 255, 255, 0.1);
+  --coral: #ff7a5c;
+  --coral-ink: #12101c;
+  --cta: #ff7a5c;
+  --cta-ink: #12101c;
+  --focus: #ff7a5c;
+  --bad-text: #ff8a8a;
+  --peach: #5a3a33;
+  --blush: #5a3347;
+  --sky: #2f4468;
+  --lilac: #3b3668;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* Tailwind utilities read the tokens. `inline` keeps var() in the utility so themes switch per subtree. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-coral: var(--coral);
+  --color-coral-ink: var(--coral-ink);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-focus: var(--focus);
+  --color-peach: var(--peach);
+  --color-blush: var(--blush);
+  --color-sky: var(--sky);
+  --color-lilac: var(--lilac);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-bad-text: var(--bad-text);
+  --shadow-soft: var(--shadow);
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Malayalam', sans-serif;
-  --color-brand: #0f5132;
-  --color-brand-foreground: #ffffff;
+    var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Malayalam',
+    sans-serif;
+  --font-serif: var(--font-instrument), Georgia, 'Times New Roman', serif;
+}
+
+/* Radii are the same in both themes, so they are plain theme values (emitted as --radius-*). */
+@theme {
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Type scale (mobile): size / line height */
+  --text-display: 34px;
+  --text-display--line-height: 38px;
+  --text-title: 24px;
+  --text-title--line-height: 30px;
+  --text-lead: 18px;
+  --text-lead--line-height: 26px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+
+  --animate-ring-settle: ring-settle 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @keyframes ring-settle {
+    from {
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+    }
+    to {
+      transform: translate(calc(-50% + var(--ring-x)), calc(-50% + var(--ring-y))) scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+@utility bg-mesh {
+  background-color: var(--bg);
+  background-image: var(--mesh);
 }
 
 html {
@@ -12,9 +148,22 @@ html {
 }
 
 body {
-  @apply bg-white text-neutral-900 antialiased;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-neutral-900;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

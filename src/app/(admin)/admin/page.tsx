@@ -9,7 +9,7 @@ export default async function AdminHomePage() {
   return (
     <main>
       <h1 className="text-2xl font-semibold">{t('dashboardTitle')}</h1>
-      <p className="mt-2 text-neutral-700">{t('dashboardEmpty')}</p>
+      <p className="mt-2 text-ink-muted">{t('dashboardEmpty')}</p>
     </main>
   );
 }

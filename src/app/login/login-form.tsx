@@ -37,7 +37,7 @@ export function LoginForm({ next }: { next: string }) {
         id="login-status"
         role={hasError ? 'alert' : 'status'}
         aria-live="polite"
-        className={hasError ? 'text-sm text-red-700' : 'text-sm text-emerald-800'}
+        className={hasError ? 'text-caption font-medium text-bad-text' : 'text-caption text-ink'}
       >
         {state.status === 'idle' ? '' : state.message}
       </p>

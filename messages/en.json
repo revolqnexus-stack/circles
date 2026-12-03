@@ -35,5 +35,72 @@
     "title": "No access",
     "body": "Your account is signed in but does not have admin access. Ask the founder to add you.",
     "signOut": "Sign out"
+  },
+  "components": {
+    "stepFlow": {
+      "back": "Back",
+      "progress": "Step {step} of {total}"
+    }
+  },
+  "design": {
+    "title": "Design system",
+    "intro": "Tokens and components from DESIGN.md, shown in light and dark. Fake people only.",
+    "light": "Light",
+    "dark": "Dark",
+    "colours": "Colours",
+    "type": "Type",
+    "typeDisplay": "Make friends",
+    "typeTitle": "Your circle",
+    "typeLead": "Six people, the same six every week.",
+    "typeBody": "Your first circle meets Tuesday at 6:30 at the library cafe.",
+    "typeCaption": "Deposit is credited to your season fee.",
+    "typeAccent": "where you live",
+    "buttons": "Buttons",
+    "primary": "Pay deposit",
+    "secondary": "Add to calendar",
+    "ghost": "Not now",
+    "disabled": "Paying…",
+    "chips": "Chips",
+    "evenings": "Which evenings work for you?",
+    "eveningsHint": "Pick all that fit. We match circles on a shared evening.",
+    "languages": "Which language do you prefer?",
+    "chipsError": "Pick at least one evening.",
+    "avatars": "Avatars",
+    "present": "present",
+    "rings": "Circle ring",
+    "ringLabel": "Your table: {names}",
+    "table": "Table",
+    "replay": "Replay animation",
+    "stepFlow": "Step flow",
+    "stepFlowHint": "One question per screen. Try the arrow and the button.",
+    "stepEveningsTitle": "Your evenings",
+    "stepMeetTitle": "How do you like to meet?",
+    "stepMeetDescription": "There is no right answer. We mix quieter and outgoing people.",
+    "stepConsentTitle": "A few promises",
+    "stepConsent1": "I agree Circles may use my answers to match me into a circle.",
+    "stepConsent2": "I agree to short surveys about how the circle is going.",
+    "next": "Continue",
+    "finish": "Done",
+    "quieter": "Quieter",
+    "middle": "Somewhere in between",
+    "outgoing": "Outgoing",
+    "eventCard": "Event card",
+    "eventTitle": "Circles Night at St. Thomas",
+    "eventPlace": "College auditorium, Thrissur",
+    "eventAction": "Save my seat",
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "langs": {
+      "en": "English",
+      "ml": "Malayalam",
+      "either": "Either is fine"
+    }
   }
 }
